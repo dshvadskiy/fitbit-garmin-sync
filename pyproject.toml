@@ -1,0 +1,12 @@
+[project]
+name = "fitbit-garmin-sync"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pyvesync>=2.1.0",
+    "garminconnect>=0.2.0",
+    "python-dotenv>=1.0.0",
+    "requests>=2.31.0",
+]
