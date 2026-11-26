@@ -1,12 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [project]
-name = "fitbit-garmin-sync"
+name = "weightsync"
 version = "0.1.0"
-description = "Add your description here"
-readme = "README.md"
+description = "Sync weight and body fat from the Google Health API (Fitbit) to Garmin Connect"
 requires-python = ">=3.12"
 dependencies = [
-    "pyvesync>=2.1.0",
-    "garminconnect>=0.2.0",
-    "python-dotenv>=1.0.0",
-    "requests>=2.31.0",
+    "garminconnect>=0.3.17,<0.4",
+    "requests>=2.32,<3",
+    "urllib3>=2.0,<3",
 ]
+
+[project.scripts]
+weightsync = "weightsync.cli:main"
+
+[tool.setuptools]
+packages = ["weightsync"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
